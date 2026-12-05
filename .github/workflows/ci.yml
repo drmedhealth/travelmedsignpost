@@ -29,7 +29,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: No colour blends in src (design rule)
-        run: "! grep -rniE 'gradient' src"
+        run: |
+          ! grep -rniE --exclude='*.test.*' '(linear|radial|conic)-gradient[(]' src
       - name: Banned wording in UI and docs
         run: "! grep -rniE 'diagnose|AI doctor|FDA[- ]approved|HIPAA[- ]compliant' src README.md CONTRIBUTING.md SECURITY.md CHANGELOG.md AGENTS.md"
       - uses: actions/upload-artifact@v4

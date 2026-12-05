@@ -40,7 +40,7 @@ export function Header() {
       <div className="container-page flex h-16 items-center gap-3">
         <Link
           href="/"
-          className="mr-auto rounded-xl no-underline lg:mr-6"
+          className="mr-auto min-w-0 rounded-xl no-underline lg:mr-6"
           aria-label={`${SITE.name} home`}
           onClick={() => setOpen(false)}
         >
@@ -76,7 +76,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link href="/support" className="btn-pop hidden btn-sm shadow-soft sm:inline-flex">
             <Heart aria-hidden className="size-4" />
             Support

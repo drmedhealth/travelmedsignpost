@@ -28,7 +28,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
     <span className="inline-flex items-center gap-2.5">
       <LogoMark />
       {!compact && (
-        <span className="font-display text-[17px] font-extrabold tracking-[-0.03em] text-ink sm:text-[19px]">
+        <span className="font-display text-[15px] font-extrabold tracking-[-0.03em] text-ink min-[360px]:text-[17px] sm:text-[19px]">
           TravelMed<span className="text-primary">Signpost</span>
           <span className="sr-only"> ({BRAND.tagline})</span>
         </span>
