@@ -1,0 +1,52 @@
+name: Rules correction
+description: A vaccine, malaria, interaction or advice rule is wrong, missing or out of date
+title: "[Rules] "
+labels: [rules-correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Rules are only changed when an official source supports the change.
+        **Never include patient information** (names, dates of birth, record numbers, case details that could identify someone).
+  - type: input
+    id: rule
+    attributes:
+      label: Rule or destination
+      description: The rule id (shown in the note's references or in `src/data/`) or the destination name.
+      placeholder: e.g. vaccine "typhoid", destination "Kenya", interaction "ty21a-doxy"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What the app says now
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What the official source says
+      description: Quote or summarise the exact statement.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL and section
+      placeholder: https://www.cdc.gov/yellow-book/hcp/... , section "..."
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the source
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: This report contains no patient identifiers.
+          required: true
