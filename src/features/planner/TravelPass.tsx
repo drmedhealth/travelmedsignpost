@@ -81,7 +81,7 @@ export function BoardingPass({ plan, children }: { plan: Plan; children: ReactNo
   );
 }
 
-interface Milestone {
+export interface Milestone {
   date: string;
   label: string;
   detail: string;
@@ -89,20 +89,24 @@ interface Milestone {
   late: boolean;
 }
 
-/** Every "start by" date in the plan on a vertical timeline that counts down to departure. */
-export function StartByTimeline({ plan, chosen }: { plan: Plan; chosen: DrugId | null }) {
+/**
+ * Milestones for the countdown. Each vaccine uses its primary (first-listed) schedule, so
+ * hepatitis A shows the standard single-antigen series; alternatives such as combined hep A/B
+ * appear only in the vaccine card. A schedule with no fixed lead time is due as soon as possible.
+ */
+export function timelineMilestones(plan: Plan, chosen: DrugId | null): Milestone[] {
   const items: Milestone[] = [];
   for (const v of plan.vaccines) {
     if (v.tier === "not-indicated" || v.alreadyHad) continue;
-    const s = v.schedules.find((x) => x.startBy);
-    if (s?.startBy)
-      items.push({
-        date: s.startBy,
-        label: v.name,
-        detail: s.label,
-        kind: "vaccine",
-        late: s.late,
-      });
+    const s = v.schedules[0];
+    if (!s) continue;
+    items.push({
+      date: s.startBy ?? plan.generatedOn,
+      label: v.name,
+      detail: s.startBy ? s.label : `${s.label}: as soon as possible (no fixed lead time)`,
+      kind: "vaccine",
+      late: s.late,
+    });
   }
   if (chosen) {
     const option = plan.malaria
@@ -125,6 +129,12 @@ export function StartByTimeline({ plan, chosen }: { plan: Plan; chosen: DrugId |
     kind: "departure",
     late: false,
   });
+  return items;
+}
+
+/** Every "start by" date in the plan on a vertical timeline that counts down to departure. */
+export function StartByTimeline({ plan, chosen }: { plan: Plan; chosen: DrugId | null }) {
+  const items = timelineMilestones(plan, chosen);
 
   const Icon = { vaccine: Syringe, malaria: Pill, departure: Flag } as const;
   return (

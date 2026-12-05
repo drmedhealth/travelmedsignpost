@@ -119,9 +119,16 @@ function VaccineCard({ v }: { v: VaccineItem }) {
 
       {v.schedules.length > 0 && (
         <ul className="mt-3 space-y-2">
-          {v.schedules.map((s) => (
+          {v.schedules.map((s, i) => (
             <li key={s.label} className="rounded-2xl bg-surface-2 p-3 text-sm">
-              <p className="font-semibold">{s.label}</p>
+              <p className="font-semibold">
+                {i > 0 && v.id === "hepA" && (
+                  <span className="mr-1 font-normal text-muted">
+                    Alternative (combined hepatitis A and B):
+                  </span>
+                )}
+                {s.label}
+              </p>
               <p className="text-ink/85">{s.doses}</p>
               <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                 <CalendarClock aria-hidden className="size-4 text-primary" />
